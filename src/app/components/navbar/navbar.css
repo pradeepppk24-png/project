@@ -1,0 +1,43 @@
+.navbar {
+    display: flex;
+    flex-direction: row;
+    background-color: #333;
+}
+.pages{
+    display: flex;
+    flex-direction: row;
+    flex-direction: row-reverse;
+}
+
+.navlink {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+
+    width: 100px;
+    height: 50px;
+
+    background-color: #333;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+}
+
+.navlink:hover {
+    background-color: #555;
+    color: yellow;
+}
+
+.search-button{
+    margin-left: 190px;
+    height: 30px;
+    margin-top:8px;
+}
+.searchbutton{
+    margin-left: 10px;
+    width: 70px;
+    height: 30px;
+    text-align: center;
+    margin-top:10px;
+}
