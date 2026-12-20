@@ -1,17 +1,14 @@
 import { Component } from '@angular/core';
-import { signal } from '@angular/core';
-
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-counter',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './counter.html',
   styleUrl: './counter.css',
 })
 export class Counter {
-  count=signal(0);
+ fruits=["apple","orange","banana","grapes"];
 
-  counter(){
-    this.count.set(this.count()+1);
-  }
+ name="pradeep"
 }
