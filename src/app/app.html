@@ -1,3 +1,23 @@
-<h1></h1>
+<app-navbar></app-navbar>
 
-<app-counter></app-counter>
+<app-dashboard
+  [totalStudents]="totalStudents()"
+  [activeStudents]="activeStudents()"
+  [inactiveStudents]="inactiveStudents()">
+</app-dashboard>
+
+
+<div class="main-content">
+
+  <app-studentform
+    (addStudent)="addStudent($event)">
+  </app-studentform>
+
+
+  <app-studentlist
+    [students]="students()"
+    (deleteStudent)="deleteStudent($event)"
+    (changeStatus)="toggleStudentStatus($event)">
+  </app-studentlist>
+
+</div>

@@ -1,0 +1,49 @@
+<div class="form-card">
+
+  <h2>Add Student</h2>
+
+  <form (ngSubmit)="submitForm()">
+
+    <label>Name</label>
+    <input
+      type="text"
+      name="studentName"
+      [(ngModel)]="studentName"
+      required
+    >
+
+    <label>Email</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      required
+    >
+
+    <label>Age</label>
+    <input
+      type="number"
+      name="age"
+      [(ngModel)]="age"
+      required
+    >
+
+    <label>Course</label>
+    <select name="course" [(ngModel)]="course" required>
+      <option value="">Select Course</option>
+      <option value="Angular">Angular</option>
+      <option value="React">React</option>
+      <option value="Python">Python</option>
+    </select>
+
+    <label>Status</label>
+    <select name="status" [(ngModel)]="status">
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+
+    <button type="submit">Add Student</button>
+
+  </form>
+
+</div>

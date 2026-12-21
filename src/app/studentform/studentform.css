@@ -1,0 +1,50 @@
+.form-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    width: 100%;
+}
+
+.form-card h2 {
+    color: #25213d;
+    margin-bottom: 20px;
+}
+
+.form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-card label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-card input,
+.form-card select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+    border-color: #702deb;
+}
+
+.form-card button {
+    background: #702deb;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-card button:hover {
+    background: #8b42f5;
+}
