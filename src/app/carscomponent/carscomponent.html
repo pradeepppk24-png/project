@@ -1,0 +1,7 @@
+<form (ngSubmit)="onSubmit()">
+  <input type="text" [(ngModel)]="carName" name="carName" required>
+  <button type="submit">Submit</button>
+</form>
+
+
+<app-carslist [CarNames]="carNames"></app-carslist>
