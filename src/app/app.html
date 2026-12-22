@@ -1,3 +1,7 @@
-<h1></h1>
+<app-headercomponent
+  (carsData)="carNames($event)">
+</app-headercomponent>
 
-<app-headercomponent></app-headercomponent>
+<ul *ngFor="let car of cars; let i= index" >
+    <li>{{ car }}</li>  
+</ul>

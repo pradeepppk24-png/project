@@ -1,22 +1,23 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Headercomponent } from './headercomponent/headercomponent';
-import { Student } from './student.model';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet ,Headercomponent ],
+  imports: [RouterOutlet ,Headercomponent ,FormsModule , CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  title="hellow world"
+  cars:string[]=[]
 
-student:Student={
-    name :'pradeep',
-    age:22,
-    designation:'software engineer',
+
+  carNames(car:string){
+
+    this.cars.push(car)
   }
   }
 
