@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,7 +8,17 @@ import { CommonModule } from '@angular/common';
   styleUrl: './counter.css',
 })
 export class Counter {
+
+  name=signal('pradeep')
+
  fruits=["apple","orange","banana","grapes"];
 
- name="pradeep"
-}
+ onclick(){
+  this.name.update(value=>
+    value='kumar')
+  }
+
+  isActive=true;
+
+ }
+

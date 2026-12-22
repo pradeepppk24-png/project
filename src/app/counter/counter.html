@@ -8,10 +8,13 @@
 <body>
     <ul>
 
-        <li *ngFor="let fruit of fruits,let i = index">{{i + 1}}. {{fruit}}</li>
-
+        <li *ngFor="let fruit of fruits let i = index">{{i+1}}{{fruit}}</li>
     </ul>
 
-    <p>{{name | uppercase}}</p>
+    <h1 [ngClass]="isActive ? 'active' : 'inactive'">PRADEEP</h1>
+    <button (click)="onclick()">CLICK ME</button>
+
+    <p [style]="{'color':'red'}"> MY NAME IS</p>
+
 </body>
 </html>
