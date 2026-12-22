@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Counter } from './counter';
+import { Headercomponent } from './headercomponent';
 
-describe('Counter', () => {
-  let component: Counter;
-  let fixture: ComponentFixture<Counter>;
+describe('Headercomponent', () => {
+  let component: Headercomponent;
+  let fixture: ComponentFixture<Headercomponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Counter],
+      imports: [Headercomponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Counter);
+    fixture = TestBed.createComponent(Headercomponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
