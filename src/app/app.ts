@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Childcomponent } from './childcomponent/childcomponent';
 import { Pipilinecomponent } from './pipilinecomponent/pipilinecomponent';
+import { Lifecyle } from './lifecyle/lifecyle';
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, FormsModule, CommonModule, Childcomponent, Pipilinecomponent],
+  imports: [RouterOutlet, FormsModule, CommonModule, Childcomponent, Pipilinecomponent , Lifecyle],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
