@@ -1,13 +1,19 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Counter } from './counter/counter';
+import { Databinding } from './databinding/databinding';
+import { Directivescom } from './directivescom/directivescom';
+import { Inputoutput } from './inputoutput/inputoutput';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet , Counter ],
+  standalone:true,
+  imports: [RouterOutlet,Databinding , Directivescom , Inputoutput],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('project');
+  
+  names:"pradeep"
+
+
 }

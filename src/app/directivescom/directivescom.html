@@ -1,0 +1,25 @@
+<div [ngSwitch]="day">
+<p *ngSwitchCase="'monday'">is monday</p>
+<p *ngSwitchCase="'tuesday'">is tuesday</p>
+<p *ngSwitchCase="'wednesday'">is wednesday</p>
+<p *ngSwitchCase="'thursday'">is thursday</p>
+<p *ngSwitchCase="'friday'">is friday</p>
+
+</div>
+
+@switch (days) {
+    @case ('monday') {
+        <p>is monday</p>
+    }
+    @case ('tuesday') {
+        <p>is tuesday</p>
+    }
+    @case ('wednesday') {
+        <p>is wednesday</p>
+    }
+}
+
+
+@if(isshow()){
+    <p [ngStyle]="{'color':'red'}">PRADEEP</p>
+}

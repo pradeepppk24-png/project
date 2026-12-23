@@ -1,0 +1,19 @@
+
+    <label>Username</label>
+    <input type="text" required [(ngModel)]="userName">
+
+    <label>password</label>
+    <input type="password" required [(ngModel)]="password">
+
+
+<h2> user Name : {{userName}}</h2>
+<h3>password: {{password}}</h3>
+
+
+<p *ngIf="isShow">pradeep</p>
+
+
+<ul>
+    <li *ngFor="let fruit of fruits let i = index  ">{{i+1}}{{fruit}}</li>
+</ul>
+
