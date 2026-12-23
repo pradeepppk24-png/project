@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Headercomponent } from './headercomponent';
+import { Childcomponent } from './childcomponent';
 
-describe('Headercomponent', () => {
-  let component: Headercomponent;
-  let fixture: ComponentFixture<Headercomponent>;
+describe('Childcomponent', () => {
+  let component: Childcomponent;
+  let fixture: ComponentFixture<Childcomponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Headercomponent],
+      imports: [Childcomponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Headercomponent);
+    fixture = TestBed.createComponent(Childcomponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,7 +1,9 @@
-<app-headercomponent
-  (carsData)="carNames($event)">
-</app-headercomponent>
+<app-childcomponent></app-childcomponent>
 
-<ul *ngFor="let car of cars; let i= index" >
-    <li>{{ car }}</li>  
-</ul>
+<button (click)="getChildData()">
+  Get Child Data
+</button>
+
+<div [img]="imgage"></div>
+
+<app-pipilinecomponent></app-pipilinecomponent>

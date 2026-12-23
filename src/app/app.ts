@@ -1,23 +1,30 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal , ViewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Headercomponent } from './headercomponent/headercomponent';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Childcomponent } from './childcomponent/childcomponent';
+import { Pipilinecomponent } from './pipilinecomponent/pipilinecomponent';
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet ,Headercomponent ,FormsModule , CommonModule],
+  imports: [RouterOutlet, FormsModule, CommonModule, Childcomponent, Pipilinecomponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  cars:string[]=[]
 
+  @ViewChild(Childcomponent)
+  child!: Childcomponent;
 
-  carNames(car:string){
+  getChildData() {
+    console.log(this.child.username);
 
-    this.cars.push(car)
+    this.child.showMessage();
   }
-  }
+
+  imgage='https://picsum.photos/200/300'
+}
+
+
 
