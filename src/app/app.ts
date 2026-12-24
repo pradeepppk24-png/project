@@ -1,38 +1,13 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { Navbar } from './components/navbar/navbar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, FormsModule, Navbar],
+  imports: [RouterOutlet, FormsModule , RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  title = "hellow world";
-  name: string = "hi hellow";
-  imgUrl="https://picsum.photos/200/300";
-  imgAlt="random image";
-
   
-  getName(){
-
-    
-  return 'hello';
-}
-
-
-//event binding
-clicking="pradeep"
-
-clickMe(){
-  if(this.clicking==="pradeep"){
-    this.clicking="kumar";
-}
-else{
-  this.clicking="pradeep";
-}
-
-}
 }

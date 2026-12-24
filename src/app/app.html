@@ -1,20 +1,10 @@
-<app-navbar></app-navbar>
+<nav>
+  <a routerLink="/home">Home</a>
 
-<main>
-  <h1>{{title}}</h1> <!-- one way binding -->
-  <input type="text" [(ngModel)]="title" placeholder="Enter title"> <!-- two-way binding -->
+  <a routerLink="/products">Products</a>
 
-  <p>{{getName()}}</p> <!-- one way binding -->
-  <p>{{name}}</p>
-  <img [src]="imgUrl" alt="{{imgAlt}}"> <!-- property binding -->
-
-  <p [innerText]="name">nm</p>
+  <a routerLink="/about">About</a>
+</nav>
 
 
-  <!-- event binding-->
-
-  <h3>{{clicking}}</h3>
-  <button (click)="clickMe()">CLICK ME</button>
-
-  <router-outlet></router-outlet>
-</main>
+<router-outlet></router-outlet>
