@@ -5,10 +5,10 @@ import { Injectable } from '@angular/core';
 })
 export class Fruitservice {
 
-  fruits=['apple','mango','pineapple','grapes']
+  cars=['BMW','AUDI','BUGGATI','CIVIC']
 
 
-  getFruits(){
-    return this.fruits;
+  CarsData(){
+    return this.cars;
   }
 }

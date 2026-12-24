@@ -10,9 +10,9 @@ import { CommonModule } from '@angular/common';
 })
 export class Fruits {
 
-  fruitlist : string[]=[]
+  carslist : string[]=[]
 
   constructor(private fruitservice:Fruitservice){
-    this.fruitlist = this.fruitservice.getFruits();
+    this.carslist = this.fruitservice.CarsData();
   }
 }
