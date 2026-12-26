@@ -1,0 +1,18 @@
+<form [formGroup]="registerForm" (ngSubmit)="submitForm()">
+
+  <input
+    type="email"
+    formControlName="email"
+    placeholder="Enter email"
+  />
+
+  @if (
+    registerForm.get('email')?.invalid &&
+    registerForm.get('email')?.touched
+  ) {
+    <p>Email is required or invalid</p>
+  }
+
+  <button type="submit">Submit</button>
+
+</form>

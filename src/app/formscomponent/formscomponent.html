@@ -1,0 +1,21 @@
+<form #myForm="ngForm" (ngSubmit)="submitForm(myForm)">
+
+  <input
+    type="text"
+    name="username"
+    [(ngModel)]="username"
+    required
+    placeholder="Enter username"
+  />
+
+  <input
+    type="email"
+    name="email"
+    [(ngModel)]="email"
+    required
+    placeholder="Enter email"
+  />
+
+  <button type="submit">Submit</button>
+
+</form>
