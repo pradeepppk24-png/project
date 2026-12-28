@@ -1,1 +1,5 @@
-<app-inputoutput [name]="names"></app-inputoutput>
+<app-inputoutput [name]="name()" (lastName)="receiveName($event)" [(quantity)]="quantity"></app-inputoutput>
+
+<h2>{{receivedName}}</h2>
+
+<h2>Parent Quantity: {{ quantity() }}</h2>

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input, output , model } from '@angular/core';
 
 @Component({
   selector: 'app-inputoutput',
@@ -7,5 +7,19 @@ import { Component, Input } from '@angular/core';
   styleUrl: './inputoutput.css',
 })
 export class Inputoutput {
-  @Input() name='kumar'
+  name = input<string>('')
+  
+  lastName = output<string>()
+
+  sendName(){
+    this.lastName.emit('kumar')
+  }
+
+  quantity = model(1);
+
+  increase() {
+    this.quantity.update(v => v + 1);
+
+
+  }
 }
