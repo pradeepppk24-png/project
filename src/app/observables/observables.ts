@@ -15,4 +15,5 @@ const data=new Observable((observer)=>{
 
 data.subscribe((value)=>{
   console.log(value)
+
 })
