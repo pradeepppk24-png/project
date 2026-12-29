@@ -1,1 +1,8 @@
-<p>products works!</p>
+<h1>PRODUCT PAGE</h1>
+
+<button (click)="getProducts()">GET PRODUCTS</button>
+
+<div *ngFor="let product of products">
+  <h3>{{product.title}}</h3>
+  <p>{{product.price}}</p>
+</div>

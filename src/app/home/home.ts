@@ -9,12 +9,14 @@ import { inject} from '@angular/core';
   styleUrl: './home.css',
 })
 export class Home {
-  private router = inject(Router);
 
-login() {
-  this.router.navigate(['/about']);
-}
+  routes=inject(Router)
+  
+  onClick(){
 
+    this.routes.navigate(['/products'])
+
+  }
 
 }
 
