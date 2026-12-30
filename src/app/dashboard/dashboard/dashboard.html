@@ -1,0 +1,41 @@
+<main id="overview" class="dashboard-content">
+  <header class="dashboard-heading">
+    <div>
+      <h1>Dashboard</h1>
+      <p class="heading-copy">Welcome back! Here's an overview of your workspace.</p>
+    </div>
+    <div class="period-chip"><span aria-hidden="true">▦</span> This Month <span class="period-chevron">⌄</span></div>
+  </header>
+
+  @if (loadError()) { <p class="dashboard-error" role="alert">{{ loadError() }}</p> }
+
+  @if (summary$ | async; as summary) {
+    <section class="stats-container" aria-label="Workforce summary">
+      <app-stat-card title="Employees" [value]="summary.employees.toString()" [description]="summary.activeEmployees + ' active'" icon="employees" iconBackground="#e4efff" route="/employees"></app-stat-card>
+      <app-stat-card title="Projects" [value]="summary.projects.toString()" description="Tracked projects" icon="projects" iconBackground="#efe7ff" route="/projects"></app-stat-card>
+      <app-stat-card title="Tasks" [value]="summary.tasks.toString()" [description]="summary.completedTasks + ' completed'" icon="tasks" iconBackground="#def5ea" route="/tasks"></app-stat-card>
+      <app-stat-card title="Attendance" [value]="summary.attendancePercent + '%'" [description]="summary.attendancePresent + ' present · ' + summary.attendanceAbsent + ' absent · ' + summary.attendanceLeave + ' leave'" icon="attendance" iconBackground="#ffeadc" route="/attendance"></app-stat-card>
+    </section>
+  }
+
+  @if (loading()) { <p class="loading-message">Loading workspace data…</p> }
+
+  <section class="dashboard-grid" aria-label="Dashboard overview panels">
+    <app-recent-employees></app-recent-employees>
+    <app-ongoing-projects></app-ongoing-projects>
+    <app-mytasks></app-mytasks>
+    <app-quickactions></app-quickactions>
+  </section>
+
+  @if (summary$ | async; as summary) {
+    <section class="status-chart" aria-labelledby="project-chart-heading">
+      <div class="chart-heading"><div><h2 id="project-chart-heading">Project status</h2><p>Current distribution across {{ summary.projects }} projects</p></div></div>
+      <div class="chart-rows">
+        @for (status of summary.projectStatuses; track status.name) {
+          <div class="chart-row"><span>{{ status.name }}</span><div class="chart-track" role="img" [attr.aria-label]="status.count + ' projects ' + status.name"><span [style.width.%]="status.percent" [class]="'chart-fill ' + status.name.toLowerCase().replace(' ', '-')"></span></div><strong>{{ status.count }}</strong></div>
+        }
+      </div>
+    </section>
+  }
+
+</main>

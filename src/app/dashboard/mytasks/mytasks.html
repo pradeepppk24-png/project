@@ -1,0 +1,26 @@
+<section class="tasks-container" aria-labelledby="tasks-heading">
+  <header class="tasks-header">
+    <div class="tasks-title"><span class="tasks-icon" aria-hidden="true">✓</span><h2 id="tasks-heading">My Tasks</h2></div>
+    <a routerLink="/tasks" class="view-all">View All <span aria-hidden="true">→</span></a>
+  </header>
+
+  @if (tasks$ | async; as tasks) {
+    @if (tasks.length) {
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Task</th><th>Project</th><th>Priority</th><th>Due Date</th></tr></thead>
+          <tbody>
+            @for (task of tasks; track task.id) {
+              <tr>
+                <td><label class="task-name"><input type="checkbox" [checked]="task.completed || task.status === 'Completed'" (change)="toggleComplete(task, $event)" /><span>{{ task.title }}</span></label></td>
+                <td>{{ projectName(task.projectId) }}</td>
+                <td><span [class]="'priority ' + task.priority.toLowerCase()">{{ task.priority }}</span></td>
+                <td>{{ task.dueDate | date:'dd MMM' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else { <p class="empty-message">No tasks available.</p> }
+  } @else { <p class="empty-message">Loading tasks…</p> }
+</section>

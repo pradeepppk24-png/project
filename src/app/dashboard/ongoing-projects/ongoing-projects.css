@@ -1,0 +1,22 @@
+:host { display: block; min-width: 0; }
+.projects-panel { height: 100%; padding: 0.85rem; border: 1px solid #e3e8f1; border-radius: 11px; background: #fff; box-shadow: 0 2px 7px rgb(24 39 75 / 4%); }
+.panel-header, .panel-title { display: flex; align-items: center; }
+.panel-header { justify-content: space-between; gap: 0.6rem; margin-bottom: 0.65rem; }
+.panel-title { min-width: 0; gap: 0.45rem; }
+.panel-title h2 { overflow: hidden; margin: 0; color: #16213d; font-size: 0.82rem; text-overflow: ellipsis; white-space: nowrap; }
+.panel-icon { display: grid; width: 1.15rem; height: 1.15rem; place-items: center; border-radius: 5px; font-size: 0.58rem; }
+.project-panel-icon { background: #e7f0ff; color: #1764e8; }
+.view-all { flex: 0 0 auto; color: #2463df; font-size: 0.64rem; font-weight: 650; text-decoration: none; }
+.view-all span { margin-left: 0.18rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { padding: 0.48rem 0.4rem; background: #f6f8fc; color: #53617c; font-size: 0.58rem; font-weight: 700; white-space: nowrap; }
+td { padding: 0.55rem 0.4rem; border-bottom: 1px solid #edf0f5; color: #26344f; font-size: 0.62rem; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; }
+.project-mark { margin-right: 0.35rem; color: #2563eb; font-size: 0.62rem; }
+.status { display: inline-flex; padding: 0.22rem 0.42rem; border-radius: 999px; background: #eaf0ff; color: #285fb9; font-size: 0.56rem; font-weight: 700; }
+.status.on-hold { background: #fff0e5; color: #bc651e; }
+.panel-message { margin: 1rem 0; color: #7b879b; font-size: 0.75rem; }
+.panel-message.error { color: #b42318; }
+@media (max-width: 480px) { .projects-panel { padding: 0.7rem; } th, td { padding-inline: 0.3rem; } }

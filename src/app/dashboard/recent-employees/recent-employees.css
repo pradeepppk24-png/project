@@ -1,0 +1,26 @@
+:host { display: block; min-width: 0; }
+.employee-card { height: 100%; padding: 0.85rem; border: 1px solid #e3e8f1; border-radius: 11px; background: #fff; box-shadow: 0 2px 7px rgb(24 39 75 / 4%); }
+.card-header, .panel-title { display: flex; align-items: center; }
+.card-header { justify-content: space-between; gap: 0.6rem; margin-bottom: 0.65rem; }
+.panel-title { min-width: 0; gap: 0.45rem; }
+.panel-title h2 { overflow: hidden; margin: 0; color: #16213d; font-size: 0.82rem; text-overflow: ellipsis; white-space: nowrap; }
+.panel-icon { display: grid; width: 1.15rem; height: 1.15rem; place-items: center; border-radius: 5px; font-size: 0.58rem; }
+.employee-panel-icon { background: #e7f0ff; color: #1764e8; }
+.view-all { flex: 0 0 auto; color: #2463df; font-size: 0.64rem; font-weight: 650; text-decoration: none; }
+.view-all span { margin-left: 0.18rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { padding: 0.48rem 0.42rem; background: #f6f8fc; color: #53617c; font-size: 0.59rem; font-weight: 700; white-space: nowrap; }
+td { padding: 0.48rem 0.42rem; border-bottom: 1px solid #edf0f5; color: #26344f; font-size: 0.64rem; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.employee-cell { display: flex; align-items: center; gap: 0.4rem; }
+.employee-cell strong { font-size: 0.64rem; font-weight: 600; }
+.avatar { display: grid; width: 1.25rem; height: 1.25rem; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #e3efff; color: #2158a4; font-size: 0.5rem; font-weight: 750; }
+.avatar-1, .avatar-6 { background: #e5f5ed; color: #1c7c52; }
+.avatar-2, .avatar-7 { background: #fff0e9; color: #bd5548; }
+.avatar-3, .avatar-8 { background: #f1eaff; color: #7150a8; }
+.status { display: inline-flex; padding: 0.22rem 0.45rem; border-radius: 999px; background: #fff0eb; color: #c04e43; font-size: 0.58rem; font-weight: 700; }
+.status.active { background: #e7f6ed; color: #16834c; }
+.message { margin: 1rem 0; color: #7b879b; font-size: 0.75rem; }
+.message.error { color: #b42318; }
+@media (max-width: 480px) { .employee-card { padding: 0.7rem; } th, td { padding-inline: 0.32rem; } }

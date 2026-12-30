@@ -1,0 +1,17 @@
+<header class="navbar">
+  <label class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>
+    <input type="search" placeholder="Search employees, projects..." aria-label="Search employees and projects" />
+  </label>
+  <div class="navbar-right">
+    <button type="button" class="notification" aria-label="Notifications">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>
+      @if (unreadCount() > 0) { <span class="notification-count">{{ unreadCount() }}</span> }
+    </button>
+    <div class="profile">
+      <img src="https://i.pravatar.cc/100?img=12" alt="Profile" />
+      <span class="profile-name">Pradeep Kumar</span>
+      <span class="dropdown-icon" aria-hidden="true">⌄</span>
+    </div>
+  </div>
+</header>

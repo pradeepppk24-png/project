@@ -1,0 +1,14 @@
+:host { display: block; position: sticky; z-index: 10; top: 0; }
+.navbar { display: flex; height: 3.25rem; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1.15rem; border-bottom: 1px solid #e7ebf2; background: #fff; }
+.search-box { display: flex; width: min(18rem, 52vw); height: 2rem; align-items: center; gap: 0.5rem; padding: 0 0.65rem; border: 1px solid #e5eaf2; border-radius: 9px; background: #f2f4fa; }
+.search-icon { width: 0.9rem; height: 0.9rem; flex: 0 0 auto; fill: none; stroke: #61718f; stroke-linecap: round; stroke-width: 1.8; }
+.search-box input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #25324b; font-size: 0.68rem; }
+.search-box input::placeholder { color: #78849a; }
+.navbar-right { display: flex; align-items: center; gap: 1rem; }
+.notification { position: relative; display: grid; width: 1.7rem; height: 1.7rem; place-items: center; border: 0; background: transparent; color: #2d3c59; cursor: pointer; }
+.notification svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.notification-count { position: absolute; top: -0.12rem; right: -0.18rem; display: grid; min-width: 0.85rem; height: 0.85rem; place-items: center; padding: 0 0.15rem; border: 1px solid #fff; border-radius: 999px; background: #e5484d; color: #fff; font-size: 0.52rem; font-weight: 700; }
+.profile { display: flex; align-items: center; gap: 0.45rem; color: #25324b; font-size: 0.68rem; font-weight: 600; }
+.profile img { width: 1.65rem; height: 1.65rem; border-radius: 50%; object-fit: cover; }
+.dropdown-icon { color: #64748b; }
+@media (max-width: 560px) { .navbar { height: 3rem; padding-inline: 0.75rem; } .search-box { width: min(15rem, 55vw); } .navbar-right { gap: 0.55rem; } .profile-name { display: none; } }

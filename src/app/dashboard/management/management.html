@@ -1,0 +1,129 @@
+<section class="management" aria-label="Employee management workspace">
+  <nav class="workspace-nav" aria-label="Workspace sections">
+    <a href="#overview">Overview</a><a href="#employees">Employees</a><a href="#departments">Departments</a><a href="#projects">Projects</a><a href="#tasks">Tasks</a><a href="#attendance">Attendance</a><a href="#reports">Reports</a><a href="#settings">Settings</a>
+  </nav>
+
+  @if (errorMessage()) { <p class="management-error" role="alert">{{ errorMessage() }}</p> }
+
+  <section id="employees" class="management-panel">
+    <header class="panel-heading">
+      <div><p class="eyebrow">PEOPLE</p><h2>Employee Management</h2><p>Search, filter, update department and designation, or remove an employee.</p></div>
+      <span class="count-pill">{{ filteredEmployees.length }} employees</span>
+    </header>
+    <div class="filter-row">
+      <label class="search-control">Search employees<input #employeeSearch type="search" placeholder="Name, email, ID or role" [(ngModel)]="employeeQuery" /></label>
+      <label>Department<select [value]="departmentFilter()" (change)="departmentFilter.set($any($event.target).value)"><option value="all">All departments</option>@for (department of departments(); track department.id) {<option [value]="department.id">{{ department.name }}</option>}</select></label>
+    </div>
+    <div class="table-scroll">
+      <table><thead><tr><th>Employee</th><th>Employee ID</th><th>Designation</th><th>Department</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          @for (employee of filteredEmployees; track employee.id) {
+            <tr>
+              <td><strong>{{ employee.fullName }}</strong><small>{{ employee.email }}</small></td>
+              <td>{{ employee.employeeCode }}</td>
+              <td><input class="inline-input" [value]="employee.designation" aria-label="Designation" (change)="updateEmployeeDesignation(employee, $event)" /></td>
+              <td><select class="inline-select" [value]="employee.departmentId" (change)="updateEmployeeDepartment(employee, $event)">@for (department of departments(); track department.id) {<option [value]="department.id">{{ department.name }}</option>}</select></td>
+              <td><span class="status-pill" [class.inactive]="employee.status !== 'Active'">{{ employee.status }}</span></td>
+              <td><button type="button" class="text-button danger" [appConfirm]="'Delete ' + employee.fullName + '?'" (confirmed)="deleteEmployee(employee)">Delete</button></td>
+            </tr>
+          } @empty { <tr><td colspan="6" class="empty-cell">No employees match these filters.</td></tr> }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="departments" class="management-panel">
+    <header class="panel-heading"><div><p class="eyebrow">ORGANIZATION</p><h2>Department Management</h2><p>Maintain departments and assign department managers.</p></div><span class="count-pill">{{ departments().length }} departments</span></header>
+    <form class="inline-create" [formGroup]="departmentForm" (ngSubmit)="addDepartment()">
+      <label>Department name<input formControlName="name" placeholder="e.g. Product" /></label>
+      <label>Code<input formControlName="code" placeholder="e.g. PROD" /></label>
+      <label>Location<input formControlName="location" placeholder="Office location" /></label>
+      <button class="primary-button" type="submit">Add department</button>
+    </form>
+    <div class="department-grid">
+      @for (department of departments(); track department.id) {
+        <article class="department-card">
+          <div class="department-title"><div><h3>{{ department.name }}</h3><span>{{ department.code }} · {{ department.id }}</span></div><button type="button" class="text-button danger" (click)="deleteDepartment(department)">Delete</button></div>
+          <label>Manager<select [value]="department.managerId ?? ''" (change)="updateDepartment(department, 'managerId', $event)"><option value="">Unassigned</option>@for (employee of employees(); track employee.id) {<option [value]="employee.id">{{ employee.fullName }}</option>}</select></label>
+          <label>Location<input [value]="department.location" (change)="updateDepartment(department, 'location', $event)" /></label>
+          <p>{{ employeeCountForDepartment(department.id) }} employees</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="projects" class="management-panel">
+    <header class="panel-heading"><div><p class="eyebrow">DELIVERY</p><h2>Project Management</h2><p>Update project status, progress, and assigned employees.</p></div><span class="count-pill">{{ projects().length }} projects</span></header>
+    <div class="table-scroll">
+      <table><thead><tr><th>Project</th><th>Status</th><th>Priority</th><th>Progress</th><th>Team assignment</th><th></th></tr></thead>
+        <tbody>@for (project of projects(); track project.id) {
+          <tr>
+            <td><strong>{{ project.name }}</strong><small>{{ project.id }} · Due {{ project.endDate }}</small></td>
+            <td><select class="inline-select" [value]="project.status" (change)="updateProject(project, 'status', $event)"><option>Planning</option><option>In Progress</option><option>On Hold</option><option>Completed</option></select></td>
+            <td>{{ project.priority }}</td>
+            <td><label class="progress-control"><input type="range" min="0" max="100" step="5" [value]="project.progress" (change)="updateProject(project, 'progress', $event)" /><span>{{ project.progress }}%</span></label></td>
+            <td><select class="team-select" multiple [attr.aria-label]="'Employees assigned to ' + project.name" (change)="updateProjectMembers(project, $event)">@for (employee of employees(); track employee.id) {<option [value]="employee.id" [selected]="project.employeeIds.includes(employee.id)">{{ employee.fullName }}</option>}</select></td>
+            <td><button type="button" class="text-button danger" [appConfirm]="'Delete ' + project.name + '?'" (confirmed)="deleteProject(project)">Delete</button></td>
+          </tr>
+        }</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tasks" class="management-panel">
+    <header class="panel-heading"><div><p class="eyebrow">WORK TRACKING</p><h2>Task Management</h2><p>Assign work and update task status.</p></div><span class="count-pill">{{ tasks().length }} tasks</span></header>
+    <div class="table-scroll">
+      <table><thead><tr><th>Task</th><th>Project</th><th>Assignee</th><th>Priority</th><th>Status</th><th>Due</th><th></th></tr></thead>
+        <tbody>@for (task of tasks(); track task.id) {
+          <tr>
+            <td><strong>{{ task.title }}</strong><small>{{ task.id }}</small></td>
+            <td>{{ projectName(task.projectId) }}</td>
+            <td><select class="inline-select" [value]="task.assignedTo" (change)="updateTask(task, 'assignedTo', $event)">@for (employee of employees(); track employee.id) {<option [value]="employee.id">{{ employee.fullName }}</option>}</select></td>
+            <td>{{ task.priority }}</td>
+            <td><select class="inline-select" [value]="task.status" (change)="updateTask(task, 'status', $event)"><option>To Do</option><option>Pending</option><option>In Progress</option><option>Blocked</option><option>Completed</option></select></td>
+            <td>{{ task.dueDate }}</td>
+            <td><button type="button" class="text-button danger" [appConfirm]="'Delete task: ' + task.title + '?'" (confirmed)="deleteTask(task)">Delete</button></td>
+          </tr>
+        }</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="attendance" class="management-panel">
+    <header class="panel-heading"><div><p class="eyebrow">TIME & PRESENCE</p><h2>Attendance Management</h2><p>Review daily entries and monthly totals.</p></div><label>Month<input type="month" [value]="attendanceMonth()" (change)="attendanceMonth.set($any($event.target).value)" /></label></header>
+    <div class="attendance-summary">
+      <div><span>Attendance rate</span><strong>{{ attendanceSummary().rate }}%</strong></div>
+      <div><span>Present</span><strong>{{ attendanceSummary().present }}</strong></div>
+      <div><span>Absent</span><strong>{{ attendanceSummary().absent }}</strong></div>
+      <div><span>Leave</span><strong>{{ attendanceSummary().leave }}</strong></div>
+    </div>
+    <div class="table-scroll attendance-table">
+      <table><thead><tr><th>Date</th><th>Employee</th><th>Check in</th><th>Check out</th><th>Status</th><th></th></tr></thead>
+        <tbody>@for (record of monthlyAttendance(); track record.id) {
+          <tr><td>{{ record.date }}</td><td>{{ employeeName(record.employeeId) }}</td><td>{{ record.checkIn || '—' }}</td><td>{{ record.checkOut || '—' }}</td>
+            <td><select class="inline-select" [value]="record.status" (change)="updateAttendance(record, $event)"><option>Present</option><option>Absent</option><option>Leave</option><option>Late</option><option>Work From Home</option></select></td>
+            <td><button type="button" class="text-button danger" appConfirm="Delete this attendance record?" (confirmed)="deleteAttendance(record)">Delete</button></td>
+          </tr>
+        } @empty { <tr><td colspan="6" class="empty-cell">No attendance records for this month.</td></tr> }</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="reports" class="management-panel">
+    <header class="panel-heading"><div><p class="eyebrow">INSIGHTS</p><h2>Reports</h2><p>Monthly attendance and current workforce summaries.</p></div><label>Report month<input type="month" [value]="reportMonth()" (change)="reportMonth.set($any($event.target).value)" /></label></header>
+    <div class="report-grid">
+      <article><span>Employees</span><strong>{{ reportSummary().employees }}</strong></article>
+      <article><span>Projects</span><strong>{{ reportSummary().projects }}</strong></article>
+      <article><span>Tasks completed</span><strong>{{ reportSummary().completeTasks }} / {{ reportSummary().tasks }}</strong></article>
+      <article><span>Monthly attendance rate</span><strong>{{ reportSummary().rate }}%</strong><small>{{ reportSummary().present }} present · {{ reportSummary().absent }} absent · {{ reportSummary().leave }} leave</small></article>
+    </div>
+  </section>
+
+  <section id="settings" class="management-panel settings-panel">
+    <header class="panel-heading"><div><p class="eyebrow">PREFERENCES</p><h2>Settings</h2><p>Choose local workspace display preferences.</p></div></header>
+    <label class="setting-row"><span><strong>Compact tables</strong><small>Reduce table row spacing across the workspace.</small></span><input type="checkbox" [checked]="preferences().compact" (change)="setPreference('compact', $event)" /></label>
+    <label class="setting-row"><span><strong>Notifications enabled</strong><small>Keep notification counts visible in the navigation bar.</small></span><input type="checkbox" [checked]="preferences().notifications" (change)="setPreference('notifications', $event)" /></label>
+    <button type="button" class="primary-button" (click)="savePreferences()">Save preferences</button>
+    @if (preferencesSaved()) { <span class="saved-note" role="status">Preferences saved</span> }
+  </section>
+</section>

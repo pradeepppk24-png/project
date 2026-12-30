@@ -1,0 +1,32 @@
+<section class="employee-card" aria-labelledby="employees-heading">
+  <header class="card-header">
+    <div class="panel-title"><span class="panel-icon employee-panel-icon" aria-hidden="true">●</span><h2 id="employees-heading">Recent Employees</h2></div>
+    <a class="view-all" routerLink="/employees">View All <span aria-hidden="true">→</span></a>
+  </header>
+
+  @if (employees$ | async; as employees) {
+    @if (loadError) {
+      <p class="message error" role="alert">{{ loadError }}</p>
+    } @else if (employees.length === 0) {
+      <p class="message">No employees found.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Department</th><th>Designation</th><th>Status</th></tr></thead>
+          <tbody>
+            @for (employee of employees; track employee.id) {
+              <tr>
+                <td><div class="employee-cell"><span class="avatar" [class]="'avatar avatar-' + employee.id.slice(-1)">{{ employee.firstName | initials:employee.lastName }}</span><strong>{{ employee.fullName }}</strong></div></td>
+                <td>{{ departmentName(employee.departmentId) }}</td>
+                <td>{{ employee.designation }}</td>
+                <td><span class="status" [class.active]="employee.status === 'Active'">{{ employee.status }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  } @else {
+    <p class="message">Loading employees…</p>
+  }
+</section>
