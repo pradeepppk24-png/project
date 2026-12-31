@@ -1,0 +1,58 @@
+[
+  {
+    "id": "D001",
+    "name": "Information Technology",
+    "code": "IT",
+    "managerId": "E001",
+    "location": "Chennai"
+  },
+  {
+    "id": "D002",
+    "name": "Human Resources",
+    "code": "HR",
+    "managerId": "E002",
+    "location": "Chennai"
+  },
+  {
+    "id": "D003",
+    "name": "Finance",
+    "code": "FIN",
+    "managerId": "E003",
+    "location": "Chennai"
+  },
+  {
+    "id": "D004",
+    "name": "Marketing",
+    "code": "MKT",
+    "managerId": "E004",
+    "location": "Bengaluru"
+  },
+  {
+    "id": "D005",
+    "name": "Sales",
+    "code": "SAL",
+    "managerId": "E005",
+    "location": "Chennai"
+  },
+  {
+    "id": "D006",
+    "name": "Operations",
+    "code": "OPS",
+    "managerId": "E006",
+    "location": "Hyderabad"
+  },
+  {
+    "id": "D007",
+    "name": "Customer Support",
+    "code": "CS",
+    "managerId": "E007",
+    "location": "Chennai"
+  },
+  {
+    "id": "D008",
+    "name": "Quality Assurance",
+    "code": "QA",
+    "managerId": "E008",
+    "location": "Bengaluru"
+  }
+]

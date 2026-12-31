@@ -1,0 +1,61 @@
+<div class="add-employee">
+
+  <h2>Add New Employee</h2>
+  <p>Enter the employee details below.</p>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+
+    <div>
+      <label>First Name</label>
+      <input type="text" formControlName="firstName">
+    </div>
+
+    <div>
+      <label>Last Name</label>
+      <input type="text" formControlName="lastName">
+    </div>
+
+    <div>
+      <label>Email</label>
+      <input type="email" formControlName="email">
+    </div>
+
+    <div>
+      <label>Phone</label>
+      <input type="text" formControlName="phone">
+    </div>
+
+    <div>
+      <label>Department ID</label>
+      <input type="text" formControlName="departmentId">
+    </div>
+
+    <div>
+      <label>Designation</label>
+      <input type="text" formControlName="designation">
+    </div>
+
+    <div>
+      <label>Joining Date</label>
+      <input type="date" formControlName="joiningDate">
+    </div>
+
+    <div>
+      <label>Location</label>
+      <input type="text" formControlName="location">
+    </div>
+
+    <div>
+      <label>Employment Type</label>
+      <input type="text" formControlName="employmentType">
+    </div>
+
+    <button type="submit">Save Employee</button>
+
+    <button type="button" (click)="router.navigate(['/dashboard'])">
+      Cancel
+    </button>
+
+  </form>
+
+</div>

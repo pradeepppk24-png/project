@@ -1,0 +1,272 @@
+[
+  {
+    "id": "P001",
+    "name": "Website Redesign",
+    "description": "Company initiative: website redesign.",
+    "departmentId": "D001",
+    "managerId": "E001",
+    "employeeIds": [
+      "E001",
+      "E002",
+      "E003"
+    ],
+    "startDate": "2025-10-01",
+    "endDate": "2025-12-15",
+    "status": "In Progress",
+    "priority": "High",
+    "progress": 25
+  },
+  {
+    "id": "P002",
+    "name": "Mobile App",
+    "description": "Company initiative: mobile app.",
+    "departmentId": "D002",
+    "managerId": "E002",
+    "employeeIds": [
+      "E004",
+      "E005",
+      "E006",
+      "E007"
+    ],
+    "startDate": "2025-10-19",
+    "endDate": "2026-01-17",
+    "status": "In Progress",
+    "priority": "Medium",
+    "progress": 45
+  },
+  {
+    "id": "P003",
+    "name": "ERP Module",
+    "description": "Company initiative: erp module.",
+    "departmentId": "D003",
+    "managerId": "E003",
+    "employeeIds": [
+      "E007",
+      "E008",
+      "E009",
+      "E010",
+      "E011"
+    ],
+    "startDate": "2025-11-06",
+    "endDate": "2026-02-19",
+    "status": "On Hold",
+    "priority": "Low",
+    "progress": 60
+  },
+  {
+    "id": "P004",
+    "name": "Customer Portal",
+    "description": "Company initiative: customer portal.",
+    "departmentId": "D004",
+    "managerId": "E004",
+    "employeeIds": [
+      "E010",
+      "E011",
+      "E012"
+    ],
+    "startDate": "2025-11-24",
+    "endDate": "2026-03-24",
+    "status": "Completed",
+    "priority": "High",
+    "progress": 80
+  },
+  {
+    "id": "P005",
+    "name": "HR Automation",
+    "description": "Company initiative: hr automation.",
+    "departmentId": "D005",
+    "managerId": "E005",
+    "employeeIds": [
+      "E013",
+      "E014",
+      "E015",
+      "E016"
+    ],
+    "startDate": "2025-12-12",
+    "endDate": "2026-02-25",
+    "status": "Planning",
+    "priority": "Medium",
+    "progress": 100
+  },
+  {
+    "id": "P006",
+    "name": "Sales Analytics",
+    "description": "Company initiative: sales analytics.",
+    "departmentId": "D006",
+    "managerId": "E006",
+    "employeeIds": [
+      "E016",
+      "E017",
+      "E018",
+      "E019",
+      "E020"
+    ],
+    "startDate": "2025-12-30",
+    "endDate": "2026-03-30",
+    "status": "In Progress",
+    "priority": "Low",
+    "progress": 25
+  },
+  {
+    "id": "P007",
+    "name": "Payment Gateway",
+    "description": "Company initiative: payment gateway.",
+    "departmentId": "D007",
+    "managerId": "E007",
+    "employeeIds": [
+      "E019",
+      "E020",
+      "E021"
+    ],
+    "startDate": "2026-01-17",
+    "endDate": "2026-05-02",
+    "status": "In Progress",
+    "priority": "High",
+    "progress": 45
+  },
+  {
+    "id": "P008",
+    "name": "Inventory System",
+    "description": "Company initiative: inventory system.",
+    "departmentId": "D008",
+    "managerId": "E008",
+    "employeeIds": [
+      "E022",
+      "E023",
+      "E024",
+      "E025"
+    ],
+    "startDate": "2026-02-04",
+    "endDate": "2026-06-04",
+    "status": "On Hold",
+    "priority": "Medium",
+    "progress": 60
+  },
+  {
+    "id": "P009",
+    "name": "Cloud Migration",
+    "description": "Company initiative: cloud migration.",
+    "departmentId": "D001",
+    "managerId": "E001",
+    "employeeIds": [
+      "E025",
+      "E026",
+      "E027",
+      "E028",
+      "E029"
+    ],
+    "startDate": "2026-02-22",
+    "endDate": "2026-05-08",
+    "status": "Completed",
+    "priority": "Low",
+    "progress": 80
+  },
+  {
+    "id": "P010",
+    "name": "Support Chatbot",
+    "description": "Company initiative: support chatbot.",
+    "departmentId": "D002",
+    "managerId": "E002",
+    "employeeIds": [
+      "E028",
+      "E029",
+      "E030"
+    ],
+    "startDate": "2026-03-12",
+    "endDate": "2026-06-10",
+    "status": "Planning",
+    "priority": "High",
+    "progress": 100
+  },
+  {
+    "id": "P011",
+    "name": "Employee Self-Service",
+    "description": "Company initiative: employee self-service.",
+    "departmentId": "D003",
+    "managerId": "E003",
+    "employeeIds": [
+      "E031",
+      "E032",
+      "E033",
+      "E034"
+    ],
+    "startDate": "2026-03-30",
+    "endDate": "2026-07-13",
+    "status": "In Progress",
+    "priority": "Medium",
+    "progress": 25
+  },
+  {
+    "id": "P012",
+    "name": "Marketing Website",
+    "description": "Company initiative: marketing website.",
+    "departmentId": "D004",
+    "managerId": "E004",
+    "employeeIds": [
+      "E034",
+      "E035",
+      "E036",
+      "E037",
+      "E038"
+    ],
+    "startDate": "2026-04-17",
+    "endDate": "2026-08-15",
+    "status": "In Progress",
+    "priority": "Low",
+    "progress": 45
+  },
+  {
+    "id": "P013",
+    "name": "Data Dashboard",
+    "description": "Company initiative: data dashboard.",
+    "departmentId": "D005",
+    "managerId": "E005",
+    "employeeIds": [
+      "E037",
+      "E038",
+      "E039"
+    ],
+    "startDate": "2026-05-05",
+    "endDate": "2026-07-19",
+    "status": "On Hold",
+    "priority": "High",
+    "progress": 60
+  },
+  {
+    "id": "P014",
+    "name": "Security Upgrade",
+    "description": "Company initiative: security upgrade.",
+    "departmentId": "D006",
+    "managerId": "E006",
+    "employeeIds": [
+      "E040",
+      "E041",
+      "E042",
+      "E043"
+    ],
+    "startDate": "2026-05-23",
+    "endDate": "2026-08-21",
+    "status": "Completed",
+    "priority": "Medium",
+    "progress": 80
+  },
+  {
+    "id": "P015",
+    "name": "CRM Integration",
+    "description": "Company initiative: crm integration.",
+    "departmentId": "D007",
+    "managerId": "E007",
+    "employeeIds": [
+      "E043",
+      "E044",
+      "E045",
+      "E046",
+      "E047"
+    ],
+    "startDate": "2026-06-10",
+    "endDate": "2026-09-23",
+    "status": "Planning",
+    "priority": "Low",
+    "progress": 100
+  }
+]

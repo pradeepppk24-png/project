@@ -2,15 +2,23 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.33.
 
-## Development server
+## Development servers
 
-To start a local development server, run:
+Start the JSON Server API in one terminal:
 
 ```bash
-ng serve
+npm run server
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+It serves the collections in the root `db.json` file at `http://localhost:3000`.
+
+Start Angular in a second terminal:
+
+```bash
+npm start
+```
+
+Open `http://localhost:4200/`. The application loads its data from the JSON Server API.
 
 ## Code scaffolding
 

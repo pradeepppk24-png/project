@@ -1,0 +1,38 @@
+<div>
+    <table border="2">
+        <thead>
+            <tr>
+            <th>id</th>
+            <th>employeeCode</th>
+            <th>fullName</th>
+            <th>email</th>
+            <th>designation</th>
+            <th>location</th>
+            <th>status</th>
+        </tr>
+        </thead>
+        <tbody>
+
+            @for(employee of employees$ | async ;  track employee.id){
+
+            <tr>
+
+                <td>{{employee.id}}</td>
+                <td>{{employee.employeeCode}}</td>
+                <td>{{employee.fullName}}</td>
+                <td>{{employee.email}}</td>
+                <td>{{employee.designation}}</td>
+                <td>{{employee.location}}</td>
+                <td>{{employee.status}}</td>
+
+
+            </tr>
+        }
+        </tbody>
+
+    
+    </table>
+</div>
+
+
+    

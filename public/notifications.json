@@ -1,0 +1,182 @@
+[
+  {
+    "id": "N001",
+    "title": "New project assigned",
+    "message": "You have been added to a project.",
+    "category": "Project",
+    "recipientId": "E001",
+    "createdAt": "2026-12-20T10:00:00",
+    "isRead": true
+  },
+  {
+    "id": "N002",
+    "title": "Task due soon",
+    "message": "A task assigned to you is approaching its due date.",
+    "category": "Task",
+    "recipientId": "E002",
+    "createdAt": "2026-12-19T10:00:00",
+    "isRead": false
+  },
+  {
+    "id": "N003",
+    "title": "Attendance reminder",
+    "message": "Please update today's attendance.",
+    "category": "Attendance",
+    "recipientId": "E003",
+    "createdAt": "2026-12-18T10:00:00",
+    "isRead": false
+  },
+  {
+    "id": "N004",
+    "title": "Project status updated",
+    "message": "A project status has been changed.",
+    "category": "Project",
+    "recipientId": "E004",
+    "createdAt": "2026-12-17T10:00:00",
+    "isRead": true
+  },
+  {
+    "id": "N005",
+    "title": "New employee added",
+    "message": "A new employee joined the organization.",
+    "category": "Employee",
+    "recipientId": "E005",
+    "createdAt": "2026-12-16T10:00:00",
+    "isRead": false
+  },
+  {
+    "id": "N006",
+    "title": "New project assigned",
+    "message": "You have been added to a project.",
+    "category": "Project",
+    "recipientId": "E006",
+    "createdAt": "2026-12-15T10:00:00",
+    "isRead": false
+  },
+  {
+    "id": "N007",
+    "title": "Task due soon",
+    "message": "A task assigned to you is approaching its due date.",
+    "category": "Task",
+    "recipientId": "E007",
+    "createdAt": "2026-12-14T10:00:00",
+    "isRead": true
+  },
+  {
+    "id": "N008",
+    "title": "Attendance reminder",
+    "message": "Please update today's attendance.",
+    "category": "Attendance",
+    "recipientId": "E008",
+    "createdAt": "2026-12-13T10:00:00",
+    "isRead": false
+  },
+  {
+    "id": "N009",
+    "title": "Project status updated",
+    "message": "A project status has been changed.",
+    "category": "Project",
+    "recipientId": "E009",
+    "createdAt": "2026-12-12T10:00:00",
+    "isRead": false
+  },
+  {
+    "id": "N010",
+    "title": "New employee added",
+    "message": "A new employee joined the organization.",
+    "category": "Employee",
+    "recipientId": "E010",
+    "createdAt": "2026-12-11T10:00:00",
+    "isRead": true
+  },
+  {
+    "id": "N011",
+    "title": "New project assigned",
+    "message": "You have been added to a project.",
+    "category": "Project",
+    "recipientId": "E011",
+    "createdAt": "2026-12-10T10:00:00",
+    "isRead": false
+  },
+  {
+    "id": "N012",
+    "title": "Task due soon",
+    "message": "A task assigned to you is approaching its due date.",
+    "category": "Task",
+    "recipientId": "E012",
+    "createdAt": "2026-12-09T10:00:00",
+    "isRead": false
+  },
+  {
+    "id": "N013",
+    "title": "Attendance reminder",
+    "message": "Please update today's attendance.",
+    "category": "Attendance",
+    "recipientId": "E013",
+    "createdAt": "2026-12-08T10:00:00",
+    "isRead": true
+  },
+  {
+    "id": "N014",
+    "title": "Project status updated",
+    "message": "A project status has been changed.",
+    "category": "Project",
+    "recipientId": "E014",
+    "createdAt": "2026-12-07T10:00:00",
+    "isRead": false
+  },
+  {
+    "id": "N015",
+    "title": "New employee added",
+    "message": "A new employee joined the organization.",
+    "category": "Employee",
+    "recipientId": "E015",
+    "createdAt": "2026-12-06T10:00:00",
+    "isRead": false
+  },
+  {
+    "id": "N016",
+    "title": "New project assigned",
+    "message": "You have been added to a project.",
+    "category": "Project",
+    "recipientId": "E016",
+    "createdAt": "2026-12-05T10:00:00",
+    "isRead": true
+  },
+  {
+    "id": "N017",
+    "title": "Task due soon",
+    "message": "A task assigned to you is approaching its due date.",
+    "category": "Task",
+    "recipientId": "E017",
+    "createdAt": "2026-12-04T10:00:00",
+    "isRead": false
+  },
+  {
+    "id": "N018",
+    "title": "Attendance reminder",
+    "message": "Please update today's attendance.",
+    "category": "Attendance",
+    "recipientId": "E018",
+    "createdAt": "2026-12-03T10:00:00",
+    "isRead": false
+  },
+  {
+    "id": "N019",
+    "title": "Project status updated",
+    "message": "A project status has been changed.",
+    "category": "Project",
+    "recipientId": "E019",
+    "createdAt": "2026-12-02T10:00:00",
+    "isRead": true
+  },
+  {
+    "id": "N020",
+    "title": "New employee added",
+    "message": "A new employee joined the organization.",
+    "category": "Employee",
+    "recipientId": "E020",
+    "createdAt": "2026-12-01T10:00:00",
+    "isRead": false
+  }
+]
